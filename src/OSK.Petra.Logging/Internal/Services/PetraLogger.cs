@@ -6,7 +6,7 @@ using System.Collections.Generic;
 
 namespace OSK.Petra.Logging.Internal.Services;
 
-internal class PetraLogger(string category, IEnumerable<ILogSink> logSinks) : ILogger
+internal class PetraLogger(string category, IEnumerable<ILogSink> logSinks, ITimeProvider timeProvider) : ILogger
 {
     #region ILogger
 

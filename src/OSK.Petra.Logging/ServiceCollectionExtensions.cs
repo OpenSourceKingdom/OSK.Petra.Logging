@@ -5,8 +5,6 @@ using OSK.Petra.Logging.Internal.Services;
 using OSK.Petra.Logging.Options;
 using OSK.Petra.Logging.Ports;
 using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace OSK.Petra.Logging;
 
@@ -36,6 +34,7 @@ public static class ServiceCollectionExtensions
 
         services.TryAddSingleton<ILoggerProvider, PetraLoggerProvider>();
         services.TryAddSingleton<ILogCollector, PetraLogCollector>();
+        services.TryAddTransient<ITimeProvider, DefaultTimeProvider>();
         services.TryAddEnumerable(ServiceDescriptor.Singleton<ILogSink>(sp => sp.GetRequiredService<ILogCollector>()));
 
         services.Configure(configurator);

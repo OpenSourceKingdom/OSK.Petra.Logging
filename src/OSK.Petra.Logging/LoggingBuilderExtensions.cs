@@ -1,7 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Logging;
-using OSK.Petra.Logging.Internal.Services;
+﻿using Microsoft.Extensions.Logging;
 using OSK.Petra.Logging.Options;
 using System;
 
