@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="OSK.Petra.Logging.UnitTests/OSK.Petra.Logging.UnitTests.csproj" />
   <Project Path="OSK.Petra.Logging/OSK.Petra.Logging.csproj" />
 </Solution>
