@@ -1,10 +1,12 @@
-﻿using System;
+﻿using OSK.Hexagonal.MetaData;
+using System;
 
 namespace OSK.Petra.Logging.Ports;
 
 /// <summary>
 /// Provides an abstraction to get the current time from the machine
 /// </summary>
+[HexagonalIntegration(HexagonalIntegrationType.LibraryProvided)]
 public interface ITimeProvider
 {
     /// <summary>

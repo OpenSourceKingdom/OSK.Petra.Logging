@@ -83,6 +83,7 @@ internal class PetraLogCollector : ILogCollector
             }
 
             _logEntries.RemoveAt(index);
+            index--;
         }
     }
 
