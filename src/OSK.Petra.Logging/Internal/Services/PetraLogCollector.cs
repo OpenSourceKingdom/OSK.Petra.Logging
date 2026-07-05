@@ -14,15 +14,17 @@ internal class PetraLogCollector : ILogCollector
 {
     #region Variables
 
+    private readonly ITimeProvider _timeProvider;
     private readonly IOptions<PetraLoggingOptions> _options;
-    private List<LogEntry> _logEntries = [];
+    private readonly List<LogEntry> _logEntries = [];
 
     #endregion
 
     #region Constructors
 
-    public PetraLogCollector(IOptions<PetraLoggingOptions> options)
+    public PetraLogCollector(ITimeProvider timeProvider, IOptions<PetraLoggingOptions> options)
     {
+        _timeProvider = timeProvider ?? throw new ArgumentNullException(nameof(timeProvider));
         if (options?.Value is null)
         {
             throw new ArgumentNullException(nameof(options));
@@ -72,7 +74,7 @@ internal class PetraLogCollector : ILogCollector
             return;
         }
 
-        var now = DateTime.Now;
+        var now = _timeProvider.GetTime();
         for (var index = 0; index < _logEntries.Count; index++)
         {
             if (now - _logEntries[index].TimeStamp <= _options.Value.LogRetentionPeriod)

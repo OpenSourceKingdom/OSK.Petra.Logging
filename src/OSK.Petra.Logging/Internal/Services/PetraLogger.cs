@@ -21,7 +21,7 @@ internal class PetraLogger(string category, IEnumerable<ILogSink> logSinks, ITim
     public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
     {
         var message = formatter(state, exception);
-        var entry = new LogEntry(eventId, logLevel, category, exception, message, DateTime.Now);
+        var entry = new LogEntry(eventId, logLevel, category, exception, message, timeProvider.GetTime());
 
         foreach (var sink in logSinks)
         {
