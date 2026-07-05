@@ -18,4 +18,12 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Internal\Services\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OSK.Petra.Logging\OSK.Petra.Logging.csproj" />
+  </ItemGroup>
+
 </Project>
