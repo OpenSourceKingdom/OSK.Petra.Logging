@@ -62,6 +62,11 @@ internal class PetraLogCollector : ILogCollector
 
     private void CleanLogs()
     {
+        while (_logEntries.Count > 0 && _logEntries.Count > _options.Value.MaxLogRetentionCapacity)
+        {
+            _logEntries.RemoveAt(0);
+        }
+
         if (!_options.Value.LogRetentionPeriod.HasValue)
         {
             return;
