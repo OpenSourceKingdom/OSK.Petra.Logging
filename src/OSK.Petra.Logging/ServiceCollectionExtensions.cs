@@ -35,7 +35,6 @@ public static class ServiceCollectionExtensions
         services.TryAddSingleton<ILoggerProvider, PetraLoggerProvider>();
         services.TryAddSingleton<ILogCollector, PetraLogCollector>();
         services.TryAddTransient<ITimeProvider, DefaultTimeProvider>();
-        services.TryAddEnumerable(ServiceDescriptor.Singleton<ILogSink>(sp => sp.GetRequiredService<ILogCollector>()));
 
         services.Configure(configurator);
 

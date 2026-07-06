@@ -39,8 +39,8 @@ internal class PetraLogCollector : ILogCollector
 
     public void Log(LogEntry entry)
     {
-        CleanLogs();
         _logEntries.Add(entry);
+        CleanLogs();
     }
 
     public PaginatedOutput<LogEntry> GetLogEntries(int skip = 0, int take = 100)
