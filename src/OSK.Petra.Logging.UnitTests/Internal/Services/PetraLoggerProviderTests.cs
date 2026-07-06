@@ -29,6 +29,7 @@ public class PetraLoggerProviderTests
         services.AddSingleton(_timeProviderMock.Object);
         services.AddSingleton(_logSinkMock.Object);
         services.AddSingleton<PetraLoggerProvider>();
+        services.AddSingleton(_ => Mock.Of<ILogCollector>());
 
         var sp = services.BuildServiceProvider();
         _provider = sp.GetRequiredService<PetraLoggerProvider>();
@@ -59,6 +60,7 @@ public class PetraLoggerProviderTests
         services.AddSingleton(_timeProviderMock.Object);
         services.AddSingleton(sink.Object);
         services.AddSingleton<PetraLoggerProvider>();
+        services.AddSingleton(_ => Mock.Of<ILogCollector>());
 
         var sp = services.BuildServiceProvider();
         var provider = sp.GetRequiredService<PetraLoggerProvider>();
@@ -85,6 +87,7 @@ public class PetraLoggerProviderTests
         services.AddSingleton(sink1.Object);
         services.AddSingleton(sink2.Object);
         services.AddSingleton<PetraLoggerProvider>();
+        services.AddSingleton(_ => Mock.Of<ILogCollector>());
 
         var sp = services.BuildServiceProvider();
         var provider = sp.GetRequiredService<PetraLoggerProvider>();

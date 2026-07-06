@@ -13,6 +13,7 @@ public class PetraLoggerTests
     private readonly Mock<ITimeProvider> _timeProviderMock;
     private readonly DateTime _testTime;
     private readonly Mock<ILogSink> _logSinkMock;
+    private readonly Mock<ILogCollector> _logCollectorMock;
     private readonly PetraLogger _logger;
 
     #endregion
@@ -22,11 +23,13 @@ public class PetraLoggerTests
     public PetraLoggerTests()
     {
         _testTime = new DateTime(2025, 1, 1, 12, 0, 0);
-        _timeProviderMock = new Mock<ITimeProvider>();
-        _timeProviderMock.Setup(m => m.GetTime()).Returns(_testTime);
-        _logSinkMock = new Mock<ILogSink>();
+        _timeProviderMock = new();
+        _timeProviderMock.Setup(m => m.GetTime())
+            .Returns(_testTime);
+        _logCollectorMock = new();
+        _logSinkMock = new();
         var sinks = new[] { _logSinkMock.Object };
-        _logger = new PetraLogger("TestCategory", sinks, _timeProviderMock.Object);
+        _logger = new PetraLogger("TestCategory", _logCollectorMock.Object, sinks, _timeProviderMock.Object);
     }
 
     #endregion
@@ -79,13 +82,14 @@ public class PetraLoggerTests
         var sink2 = new Mock<ILogSink>();
         sink2.Setup(m => m.Log(It.IsAny<LogEntry>())).Verifiable();
         var sinks = new ILogSink[] { _logSinkMock.Object, sink2.Object };
-        var logger = new PetraLogger("TestCategory", sinks, _timeProviderMock.Object);
+        var logger = new PetraLogger("TestCategory", _logCollectorMock.Object, sinks, _timeProviderMock.Object);
 
         // Act
         logger.Log(LogLevel.Information, default, "state", null, (s, ex) => "msg");
 
         // Assert
         _logSinkMock.Verify(m => m.Log(It.IsAny<LogEntry>()), Times.Once);
+        _logCollectorMock.Verify(m => m.Log(It.IsAny<LogEntry>()), Times.Once);
         sink2.Verify(m => m.Log(It.IsAny<LogEntry>()), Times.Once);
     }
 
