@@ -108,10 +108,16 @@ public class PetraLoggerProviderTests
     #region Dispose
 
     [Fact]
-    public void Dispose_ThrowsNotImplementedException()
+    public void Dispose_NoOwnedResources_ProviderRemainsUsable()
     {
-        // Arrange & Act & Assert
-        Assert.Throws<NotImplementedException>(() => _provider.Dispose());
+        // Arrange
+
+        // Act
+        _provider.Dispose();
+
+        // Assert
+        _provider.CreateLogger("TestCategory").Log(LogLevel.Information, default, "state", null, (s, ex) => "msg");
+        _logSinkMock.Verify(m => m.Log(It.IsAny<LogEntry>()), Times.Once);
     }
 
     #endregion

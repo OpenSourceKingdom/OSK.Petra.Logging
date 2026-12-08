@@ -15,7 +15,7 @@ internal class PetraLoggerProvider(IServiceProvider serviceProvider) : ILoggerPr
 
     public void Dispose()
     {
-        throw new NotImplementedException();
+        // Nothing to release: the provider does not own the loggers' collector, sinks, or time provider
     }
 
     #endregion
