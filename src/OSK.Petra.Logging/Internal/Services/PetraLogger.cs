@@ -11,9 +11,7 @@ internal class PetraLogger(string category, ILogCollector logCollector, IEnumera
     #region ILogger
 
     public IDisposable? BeginScope<TState>(TState state) where TState : notnull
-    {
-        throw new NotImplementedException();
-    }
+        => NoOpScope.Instance;
 
     public bool IsEnabled(LogLevel logLevel)
         => true;
@@ -28,6 +26,24 @@ internal class PetraLogger(string category, ILogCollector logCollector, IEnumera
         {
             sink.Log(entry);
         }
+    }
+
+    #endregion
+
+    #region Helpers
+
+    // Scopes are not supported, so callers get a shared scope whose disposal does nothing
+    private sealed class NoOpScope : IDisposable
+    {
+        public static readonly NoOpScope Instance = new();
+
+        #region IDisposable
+
+        public void Dispose()
+        {
+        }
+
+        #endregion
     }
 
     #endregion

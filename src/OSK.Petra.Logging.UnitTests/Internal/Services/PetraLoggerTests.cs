@@ -112,10 +112,15 @@ public class PetraLoggerTests
     #region BeginScope
 
     [Fact]
-    public void BeginScope_ThrowsNotImplementedException()
+    public void BeginScope_AnyState_ReturnsDisposableScope()
     {
-        // Arrange & Act & Assert
-        Assert.Throws<NotImplementedException>(() => _logger.BeginScope("scope"));
+        // Arrange
+
+        // Act
+        var scope = _logger.BeginScope("scope");
+
+        // Assert
+        Assert.NotNull(scope);
     }
 
     #endregion
