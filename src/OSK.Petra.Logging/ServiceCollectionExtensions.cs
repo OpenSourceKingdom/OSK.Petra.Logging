@@ -32,7 +32,7 @@ public static class ServiceCollectionExtensions
             throw new ArgumentNullException(nameof(configurator));
         }
 
-        services.TryAddSingleton<ILoggerProvider, PetraLoggerProvider>();
+        services.TryAddEnumerable(ServiceDescriptor.Singleton<ILoggerProvider, PetraLoggerProvider>());
         services.TryAddSingleton<ILogCollector, PetraLogCollector>();
         services.TryAddTransient<ITimeProvider, DefaultTimeProvider>();
 
