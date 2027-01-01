@@ -1,4 +1,6 @@
 <Solution>
+  <Project Path="OSK.Petra.Godot.Logging.UnitTests/OSK.Petra.Godot.Logging.UnitTests.csproj" />
+  <Project Path="OSK.Petra.Godot.Logging/OSK.Petra.Godot.Logging.csproj" />
   <Project Path="OSK.Petra.Logging.UnitTests/OSK.Petra.Logging.UnitTests.csproj" />
   <Project Path="OSK.Petra.Logging/OSK.Petra.Logging.csproj" />
 </Solution>
